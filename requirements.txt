@@ -1,4 +1,2 @@
 flask
-pymongo
-dnspython
 gunicorn
