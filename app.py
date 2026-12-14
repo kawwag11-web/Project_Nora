@@ -3,7 +3,7 @@ import os, json
 from werkzeug.utils import secure_filename
 
 app = Flask(__name__)
-app.secret_key = 'kawshala-secret-123'
+app.secret_key = 'kawshala123'
 app.config['UPLOAD_FOLDER'] = 'static/uploads'
 os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
 
@@ -23,8 +23,14 @@ def save_data(data):
 
 HOME = """
 <h1 style="font-family:Arial;text-align:center">{{shop.name}}</h1>
-<center><img src="/static/uploads/{{shop.banner}}" style="width:100%;max-width:800px;height:350px;object-fit:cover"></center>
-<p style="text-align:center;font-family:Arial">📍 {{shop.address}} | 📞 {{shop.phone}} | 🕒 {{shop.hours}}</p>
+<center><img src="/static/uploads/{{shop.banner}}" style="width:100%;max-width:800px;height:350px;object-fit:cover;border-radius:10px"></center>
+<div style="max-width:800px;margin:20px auto;font-family:Arial;background:#f5f5f5;padding:20px;border-radius:10px">
+<h3>Shop Details</h3>
+<p><b>📍 Address:</b> {{shop.address}}</p>
+<p><b>📞 Phone:</b> {{shop.phone}}</p>
+<p><b>🕒 Hours:</b> {{shop.hours}}</p>
+<p><b>🖼️ Photo:</b> {{shop.banner}}</p>
+</div>
 <center>{% if session.get('user') %}<a href="/admin">Admin Panel</a> | <a href="/logout">Logout</a>{% else %}<a href="/login">Login</a>{% endif %}</center>
 """
 
@@ -41,7 +47,7 @@ Address: <input name="address" value="{{shop.address}}" style="width:300px"><br>
 Phone: <input name="phone" value="{{shop.phone}}"><br><br>
 Hours: <input name="hours" value="{{shop.hours}}"><br><br>
 Photo: <input type="file" name="photo"><br><br>
-<button>Save</button></form><center><a href="/">Home</a></center>
+<button style="padding:10px 20px">Save</button></form><center><a href="/">Home</a></center>
 """
 
 @app.route('/')
@@ -79,4 +85,5 @@ def admin():
     return render_template_string(ADMIN, shop=shop)
 
 if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=5000, debug=True)
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host='0.0.0.0', port=port)
