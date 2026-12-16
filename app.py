@@ -357,7 +357,7 @@ LOGIN_PAGE = r"""
 
 ADMIN_PAGE = r"""
 <h1 style="margin-top:38px">Society Management</h1>
-<p class="muted">All society information can be changed here without editing Python code.</p>
+<p class="muted">All society information can be changed here.</p>
 
 <div class="admin-nav">
  <a class="btn" href="/">View Website</a>
